@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/scene-01-hero.svg" alt="Zero Azimuth" width="100%" /><img src="./assets/scene-02-david.svg" alt="Zero Azimuth — David" width="100%" /><img src="./assets/scene-03-observer.svg" alt="An inquiring mind" width="100%" /><img src="./assets/scene-04-statement.svg" alt="Critically important statement" width="100%" /><img src="./assets/scene-05-quantum.svg" alt="What is Quantum, and how to Observe" width="100%" />
+  <img src="./assets/scene-01-hero.svg" alt="Zero Azimuth" width="100%" /><img src="./assets/scene-03-observer.svg" alt="An inquiring mind" width="100%" /><img src="./assets/scene-04-statement.svg" alt="Critically important statement" width="100%" /><img src="./assets/scene-05-quantum.svg" alt="What is Quantum, and how to Observe" width="100%" />
 </div>
 
 <br/>
