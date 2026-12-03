@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1224" width="100%" role="img" aria-label="Zero Azimuth Section s2">
+  <defs>
+    <radialGradient id="void-bg-s2" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#090D14"/>
+      <stop offset="42%" stop-color="#030508"/>
+      <stop offset="82%" stop-color="#010203"/>
+      <stop offset="100%" stop-color="#010203"/>
+    </radialGradient>
+
+    <radialGradient id="pane-fill-s2" cx="50%" cy="0%" r="96%">
+      <stop offset="0%" stop-color="#101520" stop-opacity="0.78"/>
+      <stop offset="48%" stop-color="#06080D" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#020305" stop-opacity="0.92"/>
+    </radialGradient>
+
+    <linearGradient id="bevel-top-s2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="28%" stop-color="#B6D7F8" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.82">
+        <animate attributeName="offset" values="0.34;0.66;0.34" dur="31s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="72%" stop-color="#CBE4FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <linearGradient id="bevel-bot-s2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="50%" stop-color="#C8E1FC" stop-opacity="0.36">
+        <animate attributeName="offset" values="0.62;0.38;0.62" dur="39s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <linearGradient id="bevel-vert-s2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="44%" stop-color="#E4F1FF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <radialGradient id="mercury-s2" cx="36%" cy="32%" r="64%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="16%" stop-color="#D7E3F0"/>
+      <stop offset="45%" stop-color="#566474"/>
+      <stop offset="78%" stop-color="#11161E"/>
+      <stop offset="100%" stop-color="#010203"/>
+    </radialGradient>
+
+    <radialGradient id="flash-s2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="24%" stop-color="#C2E6FF" stop-opacity="0.82"/>
+      <stop offset="62%" stop-color="#69A8E8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="ripple-s2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="34%" stop-color="#90BEEA" stop-opacity="0.24"/>
+      <stop offset="66%" stop-color="#04060A" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#DAEFFF" stop-opacity="0.62"/>
+    </linearGradient>
+
+    <linearGradient id="comet-s2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#76C2FF" stop-opacity="0"/>
+      <stop offset="68%" stop-color="#A8DBFF" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+
+    <radialGradient id="obs-face-s2" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#F2F8FF" stop-opacity="0.95"/>
+      <stop offset="42%" stop-color="#B6D6F6" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#010203" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="smoke-blur-s2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5.5"/>
+    </filter>
+    <filter id="mist-blur-s2" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <style>
+    .s-title { font: 500 28px/1.25 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 0.05em; fill: #F4F8FC; }
+    .s-lead { font: 500 22.5px/1.55 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #F2F7FC; }
+    .s-body { font: 400 22px/1.55 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #CBD5E1; }
+    .s-strong { font-weight: 600; fill: #FFFFFF; }
+  </style>
+
+  <rect width="1920" height="1224" fill="#010203"/>
+  <rect width="1920" height="1224" fill="url(#void-bg-s2)" opacity="0.65"/>
+  <!-- Continuous architectural glass vertical rails -->
+  <line x1="150" y1="0" x2="150" y2="1224" stroke="url(#bevel-vert-s2)" stroke-width="0.8" opacity="0.45"/>
+  <line x1="1770" y1="0" x2="1770" y2="1224" stroke="url(#bevel-vert-s2)" stroke-width="0.8" opacity="0.45"/>
+
+  <g transform="translate(157, 571)">
+    <circle cx="0" cy="0" r="0" fill="url(#mercury-s2)" opacity="0">
+      <animate attributeName="r" values="0;5;18;32;36;1;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.50;0.52;1" dur="29s" begin="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.6;0.94;1;1;0;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.505;0.52;1" dur="29s" begin="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="0" fill="url(#flash-s2)" opacity="0">
+      <animate attributeName="r" values="0;0;5;68;18;0;0" keyTimes="0;0.485;0.495;0.512;0.54;0.57;1" dur="29s" begin="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;0.88;0.2;0;0" keyTimes="0;0.485;0.495;0.512;0.54;0.57;1" dur="29s" begin="3s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-s2)" stroke-width="1.5" opacity="0">
+      <animate attributeName="rx" values="0;0;14;125;225;275;275" keyTimes="0;0.50;0.52;0.66;0.78;0.89;1" dur="29s" begin="3s" repeatCount="indefinite"/>
+      <animate attributeName="ry" values="0;0;7;64;114;140;140" keyTimes="0;0.50;0.52;0.66;0.78;0.89;1" dur="29s" begin="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;0.82;0.45;0.14;0;0" keyTimes="0;0.50;0.52;0.66;0.78;0.89;1" dur="29s" begin="3s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-s2)" stroke-width="1.05" opacity="0">
+      <animate attributeName="rx" values="0;0;10;100;190;245;245" keyTimes="0;0.53;0.55;0.69;0.81;0.92;1" dur="29s" begin="3s" repeatCount="indefinite"/>
+      <animate attributeName="ry" values="0;0;5;51;96;124;124" keyTimes="0;0.53;0.55;0.69;0.81;0.92;1" dur="29s" begin="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;0.60;0.30;0.09;0;0" keyTimes="0;0.53;0.55;0.69;0.81;0.92;1" dur="29s" begin="3s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <g transform="translate(1729, 938)">
+    <circle cx="0" cy="0" r="0" fill="url(#mercury-s2)" opacity="0">
+      <animate attributeName="r" values="0;5;18;34;38;1;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.50;0.52;1" dur="41s" begin="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.6;0.94;1;1;0;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.505;0.52;1" dur="41s" begin="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="0" fill="url(#flash-s2)" opacity="0">
+      <animate attributeName="r" values="0;0;5;68;18;0;0" keyTimes="0;0.485;0.495;0.512;0.54;0.57;1" dur="41s" begin="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;0.88;0.2;0;0" keyTimes="0;0.485;0.495;0.512;0.54;0.57;1" dur="41s" begin="8s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-s2)" stroke-width="1.5" opacity="0">
+      <animate attributeName="rx" values="0;0;14;125;225;275;275" keyTimes="0;0.50;0.52;0.66;0.78;0.89;1" dur="41s" begin="8s" repeatCount="indefinite"/>
+      <animate attributeName="ry" values="0;0;7;64;114;140;140" keyTimes="0;0.50;0.52;0.66;0.78;0.89;1" dur="41s" begin="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;0.82;0.45;0.14;0;0" keyTimes="0;0.50;0.52;0.66;0.78;0.89;1" dur="41s" begin="8s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-s2)" stroke-width="1.05" opacity="0">
+      <animate attributeName="rx" values="0;0;10;100;190;245;245" keyTimes="0;0.53;0.55;0.69;0.81;0.92;1" dur="41s" begin="8s" repeatCount="indefinite"/>
+      <animate attributeName="ry" values="0;0;5;51;96;124;124" keyTimes="0;0.53;0.55;0.69;0.81;0.92;1" dur="41s" begin="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;0.60;0.30;0.09;0;0" keyTimes="0;0.53;0.55;0.69;0.81;0.92;1" dur="41s" begin="8s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <line x1="1780" y1="40" x2="1460" y2="260" stroke="url(#comet-s2)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520" opacity="0">
+    <animate attributeName="stroke-dashoffset" values="520;520;0;0" keyTimes="0;0.34;0.375;1" dur="59s" begin="10s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;0.96;0.32;0;0" keyTimes="0;0.34;0.365;0.395;0.42;1" dur="59s" begin="10s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Black-Glass Architectural Pane -->
+  <g>
+    <rect x="240" y="34" width="1440" height="1156" rx="12" fill="url(#pane-fill-s2)"/>
+    <line x1="252" y1="34.5" x2="1668" y2="34.5" stroke="url(#bevel-top-s2)" stroke-width="1.35"/>
+    <line x1="252" y1="1189.5" x2="1668" y2="1189.5" stroke="url(#bevel-bot-s2)" stroke-width="1.05"/>
+    <line x1="240.5" y1="46" x2="240.5" y2="1178" stroke="url(#bevel-vert-s2)" stroke-width="1.0"/>
+    <line x1="1679.5" y1="46" x2="1679.5" y2="1178" stroke="url(#bevel-vert-s2)" stroke-width="1.0"/>
+    <rect x="248" y="42" width="1424" height="1140" rx="8" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.8"/>
+
+    <text x="298" y="90" class="s-body">My name is David, and I am an independent professional. My scope of work and responsibilities</text>
+    <text x="298" y="126" class="s-body">are unlimited, as is my area of interest, as one of my primary goals is people, their rights,</text>
+    <text x="298" y="162" class="s-body">freedom, future, and quality of life. I am not an activist or a rights fighter. My position is</text>
+    <text x="298" y="198" class="s-body">based on strict fact verification, which is why I do not base conclusions on statistical data,</text>
+    <text x="298" y="234" class="s-body">as it is very unreliable. When working with data that often contains a significant percentage</text>
+    <text x="298" y="270" class="s-body">of uncertainty, accuracy in any calculations can be forgotten. Statistical data is undoubtedly</text>
+    <text x="298" y="306" class="s-body">important, but unfortunately, today they are used in all cases, which has created an</text>
+    <text x="298" y="342" class="s-body">incredible number of problems. When dealing with people in my work, 100% accuracy is required,</text>
+    <text x="298" y="378" class="s-body">because people are the cause, the main center from which everything begins. Therefore, I am</text>
+    <text x="298" y="414" class="s-body">aggressive (in the correct sense of the word) towards such phenomena as &quot;human resources,&quot;</text>
+    <text x="298" y="450" class="s-body">which actually act in the opposite direction. But I can&#x27;t say I have opponents, enemies, or</text>
+    <text x="298" y="486" class="s-body">anyone I would oppose, since, based on the accuracy of my calculations, there are only people</text>
+    <text x="298" y="522" class="s-body">in the world, and no one else who could take my opponent&#x27;s position exists—aliens, reptilians,</text>
+    <text x="298" y="558" class="s-body">after all, are the only ones we&#x27;re talking about. I don&#x27;t tilt at windmills, so there&#x27;s no</text>
+    <text x="298" y="594" class="s-body">point in fighting and defending human rights; there&#x27;s every reason to put human rights and</text>
+    <text x="298" y="630" class="s-body">freedoms into action. Like absolutely any law, are mechanisms, and legality, justice, and</text>
+    <text x="298" y="666" class="s-body">satisfied will are the results these mechanisms produce.</text>
+    <text x="298" y="724" class="s-body">Zero Azimuth is my pseudonym, which I didn&#x27;t choose. I have no explanation for how I came to</text>
+    <text x="298" y="760" class="s-body">use it, but I do have a clear understanding and meaning of this pseudonym as a life guide. I</text>
+    <text x="298" y="796" class="s-body">don&#x27;t claim any rights to the pseudonym because, firstly, it generally applies to existing</text>
+    <text x="298" y="832" class="s-body">measurement systems, and secondly, absolutely anyone can accept this concept of a life guide,</text>
+    <text x="298" y="868" class="s-body">as I&#x27;ll explain. Zero Azimuth translates as &quot;True North.&quot; Its first use was widespread among</text>
+    <text x="298" y="904" class="s-body">sailors to measure the altitude of the North Star. The star&#x27;s altitude determined latitude,</text>
+    <text x="298" y="940" class="s-body">and the star itself served as the physical embodiment of zero azimuth—the absolute north</text>
+    <text x="298" y="976" class="s-body">reference point from which all other directions were measured. Having lived with this</text>
+    <text x="298" y="1012" class="s-body">pseudonym for a certain period of time, I came to appreciate its precise application: focusing</text>
+    <text x="298" y="1048" class="s-body">on precision and true direction is precisely the same as the choice I made. So anyone can</text>
+    <text x="298" y="1084" class="s-body">choose to move toward the right direction, and hopelessness simply doesn&#x27;t exist, except</text>
+    <text x="298" y="1120" class="s-body">perhaps the lack of will to make a choice.</text>
+  </g>
+
+  <g filter="url(#smoke-blur-s2)" opacity="0.88">
+    <path d="M-40,831 C90,801 170,866 300,851 C210,891 110,936 -40,921 Z" fill="#010203" stroke="#BCD8F6" stroke-opacity="0.16" stroke-width="1.2">
+      <animate attributeName="d" values="M-40,831 C90,801 170,866 300,851 C210,891 110,936 -40,921 Z;M-40,841 C110,861 195,816 330,871 C220,916 120,901 -40,936 Z;M-40,831 C90,801 170,866 300,851 C210,891 110,936 -40,921 Z" dur="61s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>

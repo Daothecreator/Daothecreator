@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1642" width="100%" role="img" aria-label="Zero Azimuth Section s5">
+  <defs>
+    <radialGradient id="void-bg-s5" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#090D14"/>
+      <stop offset="42%" stop-color="#030508"/>
+      <stop offset="82%" stop-color="#010203"/>
+      <stop offset="100%" stop-color="#010203"/>
+    </radialGradient>
+
+    <radialGradient id="pane-fill-s5" cx="50%" cy="0%" r="96%">
+      <stop offset="0%" stop-color="#101520" stop-opacity="0.78"/>
+      <stop offset="48%" stop-color="#06080D" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#020305" stop-opacity="0.92"/>
+    </radialGradient>
+
+    <linearGradient id="bevel-top-s5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="28%" stop-color="#B6D7F8" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.82">
+        <animate attributeName="offset" values="0.34;0.66;0.34" dur="41s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="72%" stop-color="#CBE4FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <linearGradient id="bevel-bot-s5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="50%" stop-color="#C8E1FC" stop-opacity="0.36">
+        <animate attributeName="offset" values="0.62;0.38;0.62" dur="49s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <linearGradient id="bevel-vert-s5" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="44%" stop-color="#E4F1FF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <radialGradient id="mercury-s5" cx="36%" cy="32%" r="64%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="16%" stop-color="#D7E3F0"/>
+      <stop offset="45%" stop-color="#566474"/>
+      <stop offset="78%" stop-color="#11161E"/>
+      <stop offset="100%" stop-color="#010203"/>
+    </radialGradient>
+
+    <radialGradient id="flash-s5" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="24%" stop-color="#C2E6FF" stop-opacity="0.82"/>
+      <stop offset="62%" stop-color="#69A8E8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="ripple-s5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="34%" stop-color="#90BEEA" stop-opacity="0.24"/>
+      <stop offset="66%" stop-color="#04060A" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#DAEFFF" stop-opacity="0.62"/>
+    </linearGradient>
+
+    <linearGradient id="comet-s5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#76C2FF" stop-opacity="0"/>
+      <stop offset="68%" stop-color="#A8DBFF" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+
+    <radialGradient id="obs-face-s5" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#F2F8FF" stop-opacity="0.95"/>
+      <stop offset="42%" stop-color="#B6D6F6" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#010203" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="smoke-blur-s5" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5.5"/>
+    </filter>
+    <filter id="mist-blur-s5" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <style>
+    .s-title { font: 500 28px/1.25 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 0.05em; fill: #F4F8FC; }
+    .s-lead { font: 500 22.5px/1.55 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #F2F7FC; }
+    .s-body { font: 400 22px/1.55 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #CBD5E1; }
+    .s-strong { font-weight: 600; fill: #FFFFFF; }
+  </style>
+
+  <rect width="1920" height="1642" fill="#010203"/>
+  <rect width="1920" height="1642" fill="url(#void-bg-s5)" opacity="0.65"/>
+  <!-- Continuous architectural glass vertical rails -->
+  <line x1="150" y1="0" x2="150" y2="1642" stroke="url(#bevel-vert-s5)" stroke-width="0.8" opacity="0.45"/>
+  <line x1="1770" y1="0" x2="1770" y2="1642" stroke="url(#bevel-vert-s5)" stroke-width="0.8" opacity="0.45"/>
+
+  <g transform="translate(107, 1109)">
+    <circle cx="0" cy="0" r="0" fill="url(#mercury-s5)" opacity="0">
+      <animate attributeName="r" values="0;5;18;32;36;1;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.50;0.52;1" dur="43s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.6;0.94;1;1;0;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.505;0.52;1" dur="43s" begin="0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="0" fill="url(#flash-s5)" opacity="0">
+      <animate attributeName="r" values="0;0;5;68;18;0;0" keyTimes="0;0.485;0.495;0.512;0.54;0.57;1" dur="43s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;0.88;0.2;0;0" keyTimes="0;0.485;0.495;0.512;0.54;0.57;1" dur="43s" begin="0s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-s5)" stroke-width="1.5" opacity="0">
+      <animate attributeName="rx" values="0;0;14;125;225;275;275" keyTimes="0;0.50;0.52;0.66;0.78;0.89;1" dur="43s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="ry" values="0;0;7;64;114;140;140" keyTimes="0;0.50;0.52;0.66;0.78;0.89;1" dur="43s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;0.82;0.45;0.14;0;0" keyTimes="0;0.50;0.52;0.66;0.78;0.89;1" dur="43s" begin="0s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-s5)" stroke-width="1.05" opacity="0">
+      <animate attributeName="rx" values="0;0;10;100;190;245;245" keyTimes="0;0.53;0.55;0.69;0.81;0.92;1" dur="43s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="ry" values="0;0;5;51;96;124;124" keyTimes="0;0.53;0.55;0.69;0.81;0.92;1" dur="43s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;0.60;0.30;0.09;0;0" keyTimes="0;0.53;0.55;0.69;0.81;0.92;1" dur="43s" begin="0s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <g transform="translate(1744, 1155)">
+    <circle cx="0" cy="0" r="0" fill="url(#mercury-s5)" opacity="0">
+      <animate attributeName="r" values="0;5;18;34;38;1;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.50;0.52;1" dur="61s" begin="15s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.6;0.94;1;1;0;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.505;0.52;1" dur="61s" begin="15s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="0" cy="0" r="0" fill="url(#flash-s5)" opacity="0">
+      <animate attributeName="r" values="0;0;5;68;18;0;0" keyTimes="0;0.485;0.495;0.512;0.54;0.57;1" dur="61s" begin="15s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;0.88;0.2;0;0" keyTimes="0;0.485;0.495;0.512;0.54;0.57;1" dur="61s" begin="15s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-s5)" stroke-width="1.5" opacity="0">
+      <animate attributeName="rx" values="0;0;14;125;225;275;275" keyTimes="0;0.50;0.52;0.66;0.78;0.89;1" dur="61s" begin="15s" repeatCount="indefinite"/>
+      <animate attributeName="ry" values="0;0;7;64;114;140;140" keyTimes="0;0.50;0.52;0.66;0.78;0.89;1" dur="61s" begin="15s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;0.82;0.45;0.14;0;0" keyTimes="0;0.50;0.52;0.66;0.78;0.89;1" dur="61s" begin="15s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-s5)" stroke-width="1.05" opacity="0">
+      <animate attributeName="rx" values="0;0;10;100;190;245;245" keyTimes="0;0.53;0.55;0.69;0.81;0.92;1" dur="61s" begin="15s" repeatCount="indefinite"/>
+      <animate attributeName="ry" values="0;0;5;51;96;124;124" keyTimes="0;0.53;0.55;0.69;0.81;0.92;1" dur="61s" begin="15s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;0.60;0.30;0.09;0;0" keyTimes="0;0.53;0.55;0.69;0.81;0.92;1" dur="61s" begin="15s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <line x1="1780" y1="40" x2="1460" y2="260" stroke="url(#comet-s5)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520" opacity="0">
+    <animate attributeName="stroke-dashoffset" values="520;520;0;0" keyTimes="0;0.34;0.375;1" dur="59s" begin="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;0.96;0.32;0;0" keyTimes="0;0.34;0.365;0.395;0.42;1" dur="59s" begin="4s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Black-Glass Architectural Pane -->
+  <g>
+    <rect x="240" y="34" width="1440" height="1574" rx="12" fill="url(#pane-fill-s5)"/>
+    <line x1="252" y1="34.5" x2="1668" y2="34.5" stroke="url(#bevel-top-s5)" stroke-width="1.35"/>
+    <line x1="252" y1="1607.5" x2="1668" y2="1607.5" stroke="url(#bevel-bot-s5)" stroke-width="1.05"/>
+    <line x1="240.5" y1="46" x2="240.5" y2="1596" stroke="url(#bevel-vert-s5)" stroke-width="1.0"/>
+    <line x1="1679.5" y1="46" x2="1679.5" y2="1596" stroke="url(#bevel-vert-s5)" stroke-width="1.0"/>
+    <rect x="248" y="42" width="1424" height="1558" rx="8" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="0.8"/>
+
+    <text x="298" y="90" class="s-title">What is Quantum, and how to Observe:</text>
+    <text x="298" y="138" class="s-body">How did the idea emerge that consciousness enters any alternative realities, if there is still</text>
+    <text x="298" y="174" class="s-body">no clear understanding of what consciousness is? Here is this understanding:</text>
+    <text x="298" y="232" class="s-body">In the infinite field of all possible probabilities, everything is in a state of chaos;</text>
+    <text x="298" y="268" class="s-body">however, as far as we know, even chaos in its structure possesses order. This is perfectly</text>
+    <text x="298" y="304" class="s-body">described by the Sierpinski fractal.</text>
+    <text x="298" y="362" class="s-body">In the chaotic field of probabilities, a beginning appears. Probabilities begin to self-</text>
+    <text x="298" y="398" class="s-body">organize into order, which subsequently begins to observe itself. Thus consciousness appears,</text>
+    <text x="298" y="434" class="s-body">thus the observer appears.</text>
+    <text x="298" y="492" class="s-body">An interest in self-knowledge is born. It has only just appeared and strives to study itself.</text>
+    <text x="298" y="528" class="s-body">While observing itself, this observer continues to see the infinite field of all possible</text>
+    <text x="298" y="564" class="s-body">probabilities. Having studied itself, a striving for development arises within it. Here</text>
+    <text x="298" y="600" class="s-body">consciousness sees the prospect of choosing a probability and projecting it onto itself.</text>
+    <text x="298" y="658" class="s-body">Given that observation during the study of itself has transitioned into the choice of</text>
+    <text x="298" y="694" class="s-body">probabilities for development, it has realized that besides itself there exists the choice of</text>
+    <text x="298" y="730" class="s-body">all that is possible. By choosing qualitative probabilities, the conscious observer collapses</text>
+    <text x="298" y="766" class="s-body">them by means of the wave function into reality — that which is so loved to be called illusion</text>
+    <text x="298" y="802" class="s-body">and projection.</text>
+    <text x="298" y="860" class="s-body">In essence, that is exactly how it is. Allowing or not allowing probabilities before making a</text>
+    <text x="298" y="896" class="s-body">choice, the observer first projects them in his consciousness. But there is an important</text>
+    <text x="298" y="932" class="s-body">point: responsibility appears here, where the conscious observer manifests responsibility by</text>
+    <text x="298" y="968" class="s-body">allowing or not allowing that which he collapses into the reality he had previously projected,</text>
+    <text x="298" y="1004" class="s-body">while understanding the consequences.</text>
+    <text x="298" y="1062" class="s-body">He is the first cause, choice, responsibility, and the one who decides to what extent his</text>
+    <text x="298" y="1098" class="s-body">consequences will be of high quality. I think the essence is already clear, and it is visible</text>
+    <text x="298" y="1134" class="s-body">how this observer has now completely rejected or forgotten about responsibility, especially</text>
+    <text x="298" y="1170" class="s-body">forgetting that what he now sees is the result of the self he has forgotten himself to be.</text>
+    <text x="298" y="1228" class="s-body">Here also appears the important role of faith, as nothing other than the instrument of the</text>
+    <text x="298" y="1264" class="s-body">creator which allows choosing what will be next. If one looks around, one can logically arrive</text>
+    <text x="298" y="1300" class="s-body">at the understanding that everything occurring is forgotten responsibility for the future. All</text>
+    <text x="298" y="1336" class="s-body">around there is only the observer who has begun simply to look, and this is a huge difference</text>
+    <text x="298" y="1372" class="s-body">between processes in comparison with observation.</text>
+    <text x="298" y="1430" class="s-body">The origin of the word proceeds from “to uphold/keep watch over,” as with the guardians of the</text>
+    <text x="298" y="1466" class="s-body">law or the observance of agreements. This critically differs from simply looking. The word</text>
+    <text x="298" y="1502" class="s-body">means an act, an action. In order to uphold something, an action is required that will leave</text>
+    <text x="298" y="1538" class="s-body">the fact of correspondence to this reality. <tspan class="s-strong">Observe Human.</tspan></text>
+  </g>
+
+  <g filter="url(#smoke-blur-s5)" opacity="0.88">
+    <path d="M1960,1137 C1820,1107 1740,1172 1610,1157 C1710,1197 1810,1232 1960,1217 Z" fill="#010203" stroke="#BCD8F6" stroke-opacity="0.16" stroke-width="1.2">
+      <animate attributeName="d" values="M1960,1137 C1820,1107 1740,1172 1610,1157 C1710,1197 1810,1232 1960,1217 Z;M1960,1147 C1800,1167 1715,1122 1580,1177 C1690,1212 1790,1207 1960,1232 Z;M1960,1137 C1820,1107 1740,1172 1610,1157 C1710,1197 1810,1232 1960,1217 Z" dur="61s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>

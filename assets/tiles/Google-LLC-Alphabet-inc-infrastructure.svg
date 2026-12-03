@@ -1,65 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 216" width="100%" role="img" aria-label="Google-LLC-Alphabet-inc-infrastructure">
   <defs>
     <style>
-      .r-name { font: 500 19.5px/1.2 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 0.02em; fill: #F0F5FA; }
-      .r-desc { font: 400 15.5px/1.45 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #9BA7B6; }
+      .r-name { font: 500 19.5px/1.2 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 0.02em; fill: #F2F6FB; }
+      .r-desc { font: 400 15.5px/1.45 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #9AA7B6; }
     </style>
-    <radialGradient id="glass-body-23" cx="18%" cy="12%" r="92%">
-      <stop offset="0%" stop-color="#111620"/>
-      <stop offset="42%" stop-color="#07090E"/>
-      <stop offset="100%" stop-color="#020305"/>
+    <radialGradient id="gb-23" cx="16%" cy="10%" r="92%">
+      <stop offset="0%" stop-color="#121824"/>
+      <stop offset="44%" stop-color="#06090E"/>
+      <stop offset="100%" stop-color="#010203"/>
     </radialGradient>
-    <linearGradient id="tile-top-23" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="tt-23" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.04"/>
-      <stop offset="50%" stop-color="#E4F1FF" stop-opacity="0.68">
-        <animate attributeName="offset" values="0.18;0.38;0.18" dur="53s" repeatCount="indefinite"/>
+      <stop offset="50%" stop-color="#E6F2FF" stop-opacity="0.76">
+        <animate attributeName="offset" values="0.16;0.40;0.16" dur="41s" repeatCount="indefinite"/>
       </stop>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
     </linearGradient>
-    <linearGradient id="tile-side-23" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#E0EEFF" stop-opacity="0.38"/>
-      <stop offset="55%" stop-color="#8AB4DC" stop-opacity="0.10"/>
+    <linearGradient id="ts-23" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0EEFF" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#8AB4DC" stop-opacity="0.11"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
     </linearGradient>
-    <linearGradient id="scratch-light-23" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
-      <stop offset="50%" stop-color="#BBD8F6" stop-opacity="0.42"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+    <linearGradient id="sc-23" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+      <stop offset="52%" stop-color="#BBD8F6" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.18"/>
     </linearGradient>
-    <clipPath id="tile-clip-23">
-      <rect x="0" y="0" width="920" height="216" rx="10"/>
-    </clipPath>
+    <clipPath id="tc-23"><rect x="0" y="0" width="920" height="216" rx="10"/></clipPath>
   </defs>
-
-  <g clip-path="url(#tile-clip-23)">
-    <!-- Black Glass Body -->
-    <rect width="920" height="216" fill="url(#glass-body-23)"/>
-
-    <!-- Subtle Diagonal Optical Refraction Plane -->
-    <polygon points="0,0 540,0 380,216 0,216" fill="#FFFFFF" fill-opacity="0.018"/>
-
-    <!-- Etched / Scratched Historical Alchemical Symbol on Black Glass (Right Field) -->
+  <g clip-path="url(#tc-23)">
+    <rect width="920" height="216" fill="url(#gb-23)"/>
+    <polygon points="0,0 540,0 380,216 0,216" fill="#FFFFFF" fill-opacity="0.02"/>
     <g transform="translate(744, 44) scale(1.28)">
-      <!-- Engraved dark micro-groove -->
-      <path d="M34,16 L34,74 M22,28 L46,28 M34,46 C48,34 68,40 66,58 C64,70 54,78 68,84" fill="none" stroke="#000000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" transform="translate(0.9, 1.1)"/>
-      <!-- Specular catch-light along scratched glass ridge -->
-      <path d="M34,16 L34,74 M22,28 L46,28 M34,46 C48,34 68,40 66,58 C64,70 54,78 68,84" fill="none" stroke="url(#scratch-light-23)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Razor-thin inner white micro-glint -->
-      <path d="M34,16 L34,74 M22,28 L46,28 M34,46 C48,34 68,40 66,58 C64,70 54,78 68,84" fill="none" stroke="#FFFFFF" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" transform="translate(-0.35, -0.35)"/>
+      <path d="M34,16 L34,74 M22,28 L46,28 M34,46 C48,34 68,40 66,58 C64,70 54,78 68,84" fill="none" stroke="#000000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" transform="translate(0.9, 1.1)"/>
+      <path d="M34,16 L34,74 M22,28 L46,28 M34,46 C48,34 68,40 66,58 C64,70 54,78 68,84" fill="none" stroke="url(#sc-23)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M34,16 L34,74 M22,28 L46,28 M34,46 C48,34 68,40 66,58 C64,70 54,78 68,84" fill="none" stroke="#FFFFFF" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" opacity="0.56" transform="translate(-0.35, -0.35)"/>
     </g>
-
-    <!-- Subtle vertical refractive divider between text and etched symbol -->
-    <line x1="708" y1="26" x2="708" y2="190" stroke="url(#tile-side-23)" stroke-width="0.75" opacity="0.55"/>
-
-    <!-- Repository Title & Real Description -->
+    <line x1="708" y1="26" x2="708" y2="190" stroke="url(#ts-23)" stroke-width="0.75" opacity="0.55"/>
     <text x="34" y="66" class="r-name">Google-LLC-Alphabet-inc-infrastructure</text>
     <text x="34" y="108" class="r-desc"><tspan x="34" dy="0">Sovereignty &amp; TEE, Zero-Trust Access, ALTS, EKM, OHTTP, Edge</tspan><tspan x="34" dy="24">OS &amp; Sensors.</tspan></text>
-
-    <!-- Razor-thin Fresnel Glass Bevels -->
-    <line x1="10" y1="1" x2="910" y2="1" stroke="url(#tile-top-23)" stroke-width="1.35"/>
+    <line x1="10" y1="1" x2="910" y2="1" stroke="url(#tt-23)" stroke-width="1.4"/>
     <line x1="10" y1="215" x2="910" y2="215" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="0.8"/>
-    <line x1="1" y1="10" x2="1" y2="206" stroke="url(#tile-side-23)" stroke-width="0.95"/>
-    <line x1="919" y1="10" x2="919" y2="206" stroke="url(#tile-side-23)" stroke-width="0.95"/>
+    <line x1="1" y1="10" x2="1" y2="206" stroke="url(#ts-23)" stroke-width="0.95"/>
+    <line x1="919" y1="10" x2="919" y2="206" stroke="url(#ts-23)" stroke-width="0.95"/>
   </g>
-  <rect x="0.5" y="0.5" width="919" height="215" rx="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="0.9"/>
+  <rect x="0.5" y="0.5" width="919" height="215" rx="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="0.9"/>
 </svg>
