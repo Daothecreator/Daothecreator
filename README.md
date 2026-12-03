@@ -2,8 +2,11 @@
   <img src="./assets/void-hero.svg" alt="Zero Azimuth" width="100%" />
 </div>
 
-<br/>
-                              Ξ Θ Ϛ Σ Ψ Ϗ Ϟ 
+<br/> 
+
+<div align="center">
+  <img src="./assets/observer-sigil.gif" alt=" Ξ Θ Ϛ Σ Ψ Ϗ Ϟ " width="100%" />
+</div>             
 
 <br/>
 
