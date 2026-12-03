@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 700" width="100%" role="img" aria-label="Zero Azimuth — Volumetric Darkness and First-Person Glass Refraction">
+  <defs>
+    <style>
+      .z-title { font: 300 44px/1.15 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 0.34em; fill: #F2F6FA; }
+      .z-role { font: 400 18.5px/1.6 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; letter-spacing: 0.055em; fill: #C8D3DF; }
+      .glass-sheen { animation: sheenDrift 31s ease-in-out infinite; }
+      @keyframes sheenDrift { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+    </style>
+
+    <!-- Volumetric Abyssal Darkness + Subtle First-Person Viewer Light Cone -->
+    <radialGradient id="void-bg" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#090C12"/>
+      <stop offset="38%" stop-color="#040508"/>
+      <stop offset="78%" stop-color="#010203"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+
+    <!-- First-Person Fresnel Edge Highlight Gradients (Top, Bottom, Vertical Bevels) -->
+    <linearGradient id="bevel-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="28%" stop-color="#B8D8F8" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.72">
+        <animate attributeName="offset" values="0.44;0.56;0.44" dur="29s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="72%" stop-color="#D6E8FF" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+
+    <linearGradient id="bevel-bottom" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="48%" stop-color="#CFE4FF" stop-opacity="0.34">
+        <animate attributeName="offset" values="0.54;0.42;0.54" dur="37s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <linearGradient id="bevel-vert" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="45%" stop-color="#E6F1FF" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+
+    <!-- Photorealistic Liquid Mercury Radial Shading -->
+    <radialGradient id="mercury-grad" cx="38%" cy="34%" r="62%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="18%" stop-color="#D4DEE8"/>
+      <stop offset="46%" stop-color="#586472"/>
+      <stop offset="78%" stop-color="#14181F"/>
+      <stop offset="100%" stop-color="#020305"/>
+    </radialGradient>
+
+    <!-- Implosion Specular Flash -->
+    <radialGradient id="flash-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#CAE8FF" stop-opacity="0.78"/>
+      <stop offset="60%" stop-color="#6DA8E6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- First-Person Illuminated Kinetic Ripple Crests -->
+    <linearGradient id="ripple-glint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="35%" stop-color="#8FBCE8" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#080B10" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#D8EAFF" stop-opacity="0.58"/>
+    </linearGradient>
+
+    <!-- Sky-Blue / White Comet Scratch Gradient -->
+    <linearGradient id="comet-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78C2FF" stop-opacity="0"/>
+      <stop offset="68%" stop-color="#A8DBFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="comet-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78C2FF" stop-opacity="0"/>
+      <stop offset="68%" stop-color="#A8DBFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+
+    <!-- Observer Diffused Light-Face Gradient -->
+    <radialGradient id="observer-face" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#F0F7FF" stop-opacity="0.92"/>
+      <stop offset="42%" stop-color="#B9D6F2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#020305" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Melted-Polymer Fibrous Smoke Filter -->
+    <filter id="fibrous-smoke" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.032" numOctaves="4" seed="128" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+
+    <filter id="soft-glint" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="mist-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <clipPath id="frame-clip">
+      <rect x="0" y="0" width="1920" height="700" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame-clip)">
+    <!-- 1. Volumetric Abyssal Space -->
+    <rect width="1920" height="700" fill="url(#void-bg)"/>
+
+    <!-- 2. Deep Architectural Glass Planes (Visible Only via First-Person Light Refraction) -->
+    <g opacity="0.65">
+      <line x1="160" y1="0" x2="290" y2="700" stroke="url(#bevel-vert)" stroke-width="0.9"/>
+      <line x1="1760" y1="0" x2="1630" y2="700" stroke="url(#bevel-vert)" stroke-width="0.9"/>
+      <line x1="0" y1="126" x2="1920" y2="126" stroke="url(#bevel-top)" stroke-width="0.7" opacity="0.45"/>
+      <line x1="0" y1="574" x2="1920" y2="574" stroke="url(#bevel-bottom)" stroke-width="0.7" opacity="0.45"/>
+    </g>
+
+    <!-- 3. Ephemeral Presence of Another Observer in Deep Black Mist (0.9s glimpse per 59s cycle) -->
+    <g transform="translate(1593, 287)" opacity="0" filter="url(#mist-blur)">
+      <!-- Shadowed shoulders emerging from black fog -->
+      <path d="M-85,175 C-78,96 -44,64 0,64 C44,64 78,96 85,175 Z" fill="#0B0F17" stroke="#A6C8EB" stroke-opacity="0.16" stroke-width="1.2"/>
+      <!-- Light instead of a face -->
+      <ellipse cx="0" cy="14" rx="28" ry="37" fill="url(#observer-face)"/>
+      <animate attributeName="opacity" values="0;0;0.34;0.08;0;0" keyTimes="0;0.74;0.755;0.768;0.785;1" dur="59s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- 4. Liquid Mercury Implosions & Kinetic Ripple Waves -->
+    <!-- Liquid Mercury Implosion #1 -->
+    <g transform="translate(298, 264)">
+      <!-- Expanding & imploding mercury sphere -->
+      <circle cx="0" cy="0" r="0" fill="url(#mercury-grad)" opacity="0">
+        <animate attributeName="r" values="0;4;18;36;42;1;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.50;0.52;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.55;0.92;0.98;1;0;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.505;0.52;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+      </circle>
+      <!-- First-person specular glint on mercury surface -->
+      <ellipse cx="-8" cy="-10" rx="0" ry="0" fill="#FFFFFF" opacity="0" filter="url(#soft-glint)">
+        <animate attributeName="rx" values="0;2;8;12;0;0" keyTimes="0;0.18;0.38;0.46;0.50;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="0;1.2;4.5;6.5;0;0" keyTimes="0;0.18;0.38;0.46;0.50;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.4;0.85;0.95;0;0" keyTimes="0;0.18;0.38;0.46;0.50;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+      </ellipse>
+      <!-- Implosion core flash -->
+      <circle cx="0" cy="0" r="0" fill="url(#flash-grad)" opacity="0">
+        <animate attributeName="r" values="0;0;4;64;18;0;0" keyTimes="0;0.485;0.495;0.51;0.535;0.56;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.95;0.85;0.2;0;0" keyTimes="0;0.485;0.495;0.51;0.535;0.56;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+      </circle>
+      <!-- 3 Isomorphic Kinetic Water-Like Ripple Waves illuminated by first-person light -->
+      <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-glint)" stroke-width="1.4" opacity="0">
+        <animate attributeName="rx" values="0;0;12;115;210;260;260" keyTimes="0;0.50;0.52;0.66;0.78;0.88;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="0;0;6;58;106;132;132" keyTimes="0;0.50;0.52;0.66;0.78;0.88;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.75;0.42;0.14;0;0" keyTimes="0;0.50;0.52;0.66;0.78;0.88;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-glint)" stroke-width="1.0" opacity="0">
+        <animate attributeName="rx" values="0;0;8;95;180;235;235" keyTimes="0;0.53;0.55;0.69;0.81;0.91;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="0;0;4;48;90;118;118" keyTimes="0;0.53;0.55;0.69;0.81;0.91;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.55;0.30;0.10;0;0" keyTimes="0;0.53;0.55;0.69;0.81;0.91;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-glint)" stroke-width="0.7" opacity="0">
+        <animate attributeName="rx" values="0;0;6;75;150;205;205" keyTimes="0;0.56;0.58;0.72;0.84;0.94;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="0;0;3;38;76;104;104" keyTimes="0;0.56;0.58;0.72;0.84;0.94;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.38;0.20;0.06;0;0" keyTimes="0;0.56;0.58;0.72;0.84;0.94;1" dur="23s" begin="0s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+    <!-- Liquid Mercury Implosion #2 -->
+    <g transform="translate(1697, 226)">
+      <!-- Expanding & imploding mercury sphere -->
+      <circle cx="0" cy="0" r="0" fill="url(#mercury-grad)" opacity="0">
+        <animate attributeName="r" values="0;4;18;36;42;1;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.50;0.52;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.55;0.92;0.98;1;0;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.505;0.52;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+      </circle>
+      <!-- First-person specular glint on mercury surface -->
+      <ellipse cx="-8" cy="-10" rx="0" ry="0" fill="#FFFFFF" opacity="0" filter="url(#soft-glint)">
+        <animate attributeName="rx" values="0;2;8;12;0;0" keyTimes="0;0.18;0.38;0.46;0.50;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="0;1.2;4.5;6.5;0;0" keyTimes="0;0.18;0.38;0.46;0.50;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.4;0.85;0.95;0;0" keyTimes="0;0.18;0.38;0.46;0.50;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+      </ellipse>
+      <!-- Implosion core flash -->
+      <circle cx="0" cy="0" r="0" fill="url(#flash-grad)" opacity="0">
+        <animate attributeName="r" values="0;0;4;64;18;0;0" keyTimes="0;0.485;0.495;0.51;0.535;0.56;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.95;0.85;0.2;0;0" keyTimes="0;0.485;0.495;0.51;0.535;0.56;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+      </circle>
+      <!-- 3 Isomorphic Kinetic Water-Like Ripple Waves illuminated by first-person light -->
+      <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-glint)" stroke-width="1.4" opacity="0">
+        <animate attributeName="rx" values="0;0;12;115;210;260;260" keyTimes="0;0.50;0.52;0.66;0.78;0.88;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="0;0;6;58;106;132;132" keyTimes="0;0.50;0.52;0.66;0.78;0.88;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.75;0.42;0.14;0;0" keyTimes="0;0.50;0.52;0.66;0.78;0.88;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-glint)" stroke-width="1.0" opacity="0">
+        <animate attributeName="rx" values="0;0;8;95;180;235;235" keyTimes="0;0.53;0.55;0.69;0.81;0.91;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="0;0;4;48;90;118;118" keyTimes="0;0.53;0.55;0.69;0.81;0.91;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.55;0.30;0.10;0;0" keyTimes="0;0.53;0.55;0.69;0.81;0.91;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-glint)" stroke-width="0.7" opacity="0">
+        <animate attributeName="rx" values="0;0;6;75;150;205;205" keyTimes="0;0.56;0.58;0.72;0.84;0.94;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="0;0;3;38;76;104;104" keyTimes="0;0.56;0.58;0.72;0.84;0.94;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.38;0.20;0.06;0;0" keyTimes="0;0.56;0.58;0.72;0.84;0.94;1" dur="37s" begin="7s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+    <!-- Liquid Mercury Implosion #3 -->
+    <g transform="translate(294, 588)">
+      <!-- Expanding & imploding mercury sphere -->
+      <circle cx="0" cy="0" r="0" fill="url(#mercury-grad)" opacity="0">
+        <animate attributeName="r" values="0;4;18;36;42;1;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.50;0.52;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.55;0.92;0.98;1;0;0;0" keyTimes="0;0.14;0.30;0.43;0.47;0.505;0.52;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+      </circle>
+      <!-- First-person specular glint on mercury surface -->
+      <ellipse cx="-8" cy="-10" rx="0" ry="0" fill="#FFFFFF" opacity="0" filter="url(#soft-glint)">
+        <animate attributeName="rx" values="0;2;8;12;0;0" keyTimes="0;0.18;0.38;0.46;0.50;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="0;1.2;4.5;6.5;0;0" keyTimes="0;0.18;0.38;0.46;0.50;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.4;0.85;0.95;0;0" keyTimes="0;0.18;0.38;0.46;0.50;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+      </ellipse>
+      <!-- Implosion core flash -->
+      <circle cx="0" cy="0" r="0" fill="url(#flash-grad)" opacity="0">
+        <animate attributeName="r" values="0;0;4;64;18;0;0" keyTimes="0;0.485;0.495;0.51;0.535;0.56;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.95;0.85;0.2;0;0" keyTimes="0;0.485;0.495;0.51;0.535;0.56;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+      </circle>
+      <!-- 3 Isomorphic Kinetic Water-Like Ripple Waves illuminated by first-person light -->
+      <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-glint)" stroke-width="1.4" opacity="0">
+        <animate attributeName="rx" values="0;0;12;115;210;260;260" keyTimes="0;0.50;0.52;0.66;0.78;0.88;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="0;0;6;58;106;132;132" keyTimes="0;0.50;0.52;0.66;0.78;0.88;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.75;0.42;0.14;0;0" keyTimes="0;0.50;0.52;0.66;0.78;0.88;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-glint)" stroke-width="1.0" opacity="0">
+        <animate attributeName="rx" values="0;0;8;95;180;235;235" keyTimes="0;0.53;0.55;0.69;0.81;0.91;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="0;0;4;48;90;118;118" keyTimes="0;0.53;0.55;0.69;0.81;0.91;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.55;0.30;0.10;0;0" keyTimes="0;0.53;0.55;0.69;0.81;0.91;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="0" cy="0" rx="0" ry="0" fill="none" stroke="url(#ripple-glint)" stroke-width="0.7" opacity="0">
+        <animate attributeName="rx" values="0;0;6;75;150;205;205" keyTimes="0;0.56;0.58;0.72;0.84;0.94;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="0;0;3;38;76;104;104" keyTimes="0;0.56;0.58;0.72;0.84;0.94;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.38;0.20;0.06;0;0" keyTimes="0;0.56;0.58;0.72;0.84;0.94;1" dur="53s" begin="15s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- 5. Photorealistic Falling Sparks / Comet Scratches -->
+    <g>
+      <line x1="362" y1="56" x2="746" y2="242" stroke="url(#comet-grad-1)" stroke-width="1.35" stroke-linecap="round" stroke-dasharray="480" stroke-dashoffset="480" opacity="0">
+        <animate attributeName="stroke-dashoffset" values="480;480;0;0" keyTimes="0;0.31;0.345;1" dur="29s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.95;0.35;0;0" keyTimes="0;0.31;0.335;0.365;0.39;1" dur="29s" repeatCount="indefinite"/>
+      </line>
+      <line x1="1594" y1="119" x2="1258" y2="299" stroke="url(#comet-grad-2)" stroke-width="1.25" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="440" opacity="0">
+        <animate attributeName="stroke-dashoffset" values="440;440;0;0" keyTimes="0;0.64;0.67;1" dur="47s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.90;0.30;0;0" keyTimes="0;0.64;0.66;0.688;0.715;1" dur="47s" repeatCount="indefinite"/>
+      </line>
+    </g>
+
+    <!-- 6. Central Black-Glass Monolith Plate (Razor-Thin Refracted Bevels) -->
+    <g class="glass-sheen">
+      <rect x="330" y="182" width="1260" height="336" rx="10" fill="#030407" fill-opacity="0.72"/>
+      <!-- Top & Bottom Fresnel Refraction Edges -->
+      <line x1="340" y1="182.5" x2="1580" y2="182.5" stroke="url(#bevel-top)" stroke-width="1.4"/>
+      <line x1="340" y1="517.5" x2="1580" y2="517.5" stroke="url(#bevel-bottom)" stroke-width="1.1"/>
+      <!-- Left & Right Fresnel Refraction Edges -->
+      <line x1="330.5" y1="192" x2="330.5" y2="508" stroke="url(#bevel-vert)" stroke-width="1.0"/>
+      <line x1="1589.5" y1="192" x2="1589.5" y2="508" stroke="url(#bevel-vert)" stroke-width="1.0"/>
+      <!-- Inner Micro-Refraction Hairline -->
+      <rect x="338" y="190" width="1244" height="320" rx="7" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.8"/>
+
+      <text x="960" y="302" text-anchor="middle" class="z-title">ZERO AZIMUTH</text>
+      <line x1="760" y1="342" x2="1160" y2="342" stroke="url(#bevel-top)" stroke-width="0.9"/>
+      <text x="960" y="392" text-anchor="middle" class="z-role">Onto-architect &amp; First-Principles Systems executor, Quantum Observer,</text>
+      <text x="960" y="424" text-anchor="middle" class="z-role">Human life effector, Vis executiva, Movens Facit.</text>
+    </g>
+
+    <!-- 7. Fibrous Melted-Polymer Black Smoke Encroaching Gently Over Lower Glass Edge -->
+    <g filter="url(#fibrous-smoke)" opacity="0.88">
+      <path d="M-60,645 C240,565 440,685 780,585 C1060,505 1380,665 1980,560 L1980,740 L-60,740 Z" fill="#010203" stroke="#C8E0F8" stroke-opacity="0.14" stroke-width="1.2">
+        <animateTransform attributeName="transform" type="translate" values="0 0;36 -10;-24 6;0 0" dur="41s" repeatCount="indefinite"/>
+      </path>
+      <path d="M-40,670 C360,605 640,515 1020,625 C1320,705 1620,575 1960,635 L1960,740 L-40,740 Z" fill="#000000" stroke="#9EC4E8" stroke-opacity="0.09" stroke-width="0.9">
+        <animateTransform attributeName="transform" type="translate" values="0 0;-28 8;22 -6;0 0" dur="67s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1919" height="699" rx="14" fill="none" stroke="url(#bevel-top)" stroke-width="1"/>
+</svg>

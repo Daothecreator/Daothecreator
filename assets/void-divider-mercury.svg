@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 96" width="100%" role="img" aria-label="Volumetric Dark Glass Divider">
+  <defs>
+    <linearGradient id="div-bevel-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="35%" stop-color="#B9D8F7" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.72">
+        <animate attributeName="offset" values="0.38;0.62;0.38" dur="31s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="65%" stop-color="#B9D8F7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="div-spark-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8FD0FF" stop-opacity="0"/>
+      <stop offset="75%" stop-color="#B5E0FF" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="96" rx="8" fill="#020305"/>
+  <line x1="40" y1="48" x2="1880" y2="48" stroke="url(#div-bevel-1)" stroke-width="1.1"/>
+  <ellipse cx="627" cy="48" rx="0" ry="0" fill="none" stroke="#DCEEFF" stroke-width="0.9" opacity="0">
+    <animate attributeName="rx" values="0;0;12;130;220;220" keyTimes="0;0.40;0.43;0.62;0.80;1" dur="31s" repeatCount="indefinite"/>
+    <animate attributeName="ry" values="0;0;3;22;36;36" keyTimes="0;0.40;0.43;0.62;0.80;1" dur="31s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;0.65;0.24;0;0" keyTimes="0;0.40;0.43;0.62;0.80;1" dur="31s" repeatCount="indefinite"/>
+  </ellipse>
+  <line x1="734" y1="20" x2="1034" y2="74" stroke="url(#div-spark-1)" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="400" opacity="0">
+    <animate attributeName="stroke-dashoffset" values="400;400;0;0" keyTimes="0;0.55;0.59;1" dur="37s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;0.9;0.25;0;0" keyTimes="0;0.55;0.58;0.61;0.64;1" dur="37s" repeatCount="indefinite"/>
+  </line>
+</svg>
