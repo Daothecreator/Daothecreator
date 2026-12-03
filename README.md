@@ -5,7 +5,7 @@
 <br/> 
 
 <div align="center">
-  <img src="./assets/observer-sigil.gif" alt=" Ξ Θ Ϛ Σ Ψ Ϗ Ϟ " width="100%" />
+  <img src="./assets/observer-sigil.gif" alt=" Ξ Θ Ϛ Σ Ψ Ϗ Ϟ " width="42" />
 </div>             
 
 <br/>
