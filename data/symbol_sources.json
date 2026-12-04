@@ -1,0 +1,10 @@
+{
+  "font": "Newton Sans 2025, The Chymistry of Isaac Newton Project, Indiana University",
+  "font_url": "https://newton.dlib.indiana.edu/page/font",
+  "scholarly_source": "https://www.unicode.org/L2/L2009/09037-alchemy.pdf",
+  "historical_tables": [
+    "Nicaise Le F\u00e8vre, A compleat body of chymistry, London, 1670",
+    "Basil Valentine, The Last Will and Testament, 1671"
+  ],
+  "repertoire": "https://www.unicode.org/charts/PDF/U1F700.pdf"
+}
