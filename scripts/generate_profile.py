@@ -1,161 +1,114 @@
 #!/usr/bin/env python3
-"""Generate self-contained GitHub profile artwork; Python standard library only."""
+"""Build a continuous, linked GitHub profile from vector type and material studies."""
 from pathlib import Path
-import base64
-import hashlib
-import html
-import json
+import html,json,math,hashlib,re,sys
+import uharfbuzz as hb
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+from effects import effects,PROFILES
+ROOT=Path(__file__).resolve().parents[1]
+REPOS=json.loads((ROOT/'data/repos_snapshot.json').read_text())['repositories']
+def esc(x):return html.escape(str(x),quote=True)
 
-ROOT = Path(__file__).resolve().parents[1]
-REPOS = json.loads((ROOT / 'data/repos_snapshot.json').read_text())['repositories']
-METRICS = json.loads((ROOT / 'data/text_metrics.json').read_text())
-LETTERING = json.loads((ROOT / 'data/header_lettering.json').read_text())
+class Type:
+ def __init__(self,name,prefix):
+  self.prefix=prefix;data=(ROOT/f'assets/fonts/Profile-{name}.ttf').read_bytes()
+  self.tt=TTFont(ROOT/f'assets/fonts/Profile-{name}.ttf');self.gs=self.tt.getGlyphSet();self.order=self.tt.getGlyphOrder()
+  self.face=hb.Face(data);self.font=hb.Font(self.face);self.upem=self.face.upem;self.font.scale=(self.upem,self.upem)
+  self.paths={};self.used=set()
+ def shape(self,text):
+  if not text:return []
+  buf=hb.Buffer();buf.add_str(text);buf.guess_segment_properties();hb.shape(self.font,buf,{'kern':True,'liga':True});return list(zip(buf.glyph_infos,buf.glyph_positions))
+ def width(self,text,size):return sum(p.x_advance for i,p in self.shape(text))*size/self.upem
+ def wrap(self,text,width,size):
+  parts=re.findall(r'[^\s-]+-?|\s+',text);lines=[];line=''
+  for part in parts:
+   attempt=line+part
+   if self.width(attempt,size)<=width:line=attempt;continue
+   if line.strip():lines.append(line.rstrip());line=''
+   part=part.lstrip()
+   if self.width(part,size)<=width:line=part;continue
+   for c in part:
+    if self.width(line+c,size)>width and line:lines.append(line);line=''
+    line+=c
+  if line.strip():lines.append(line.rstrip())
+  return lines
+ def draw(self,text,x,y,size,color):
+  uses=[];cursor=0;scale=size/self.upem
+  for info,pos in self.shape(text):
+   gid=info.codepoint;self.used.add(gid)
+   if gid not in self.paths:
+    p=SVGPathPen(self.gs);self.gs[self.order[gid]].draw(p);self.paths[gid]=p.getCommands()
+   xx=x+(cursor+pos.x_offset)*scale;yy=y-pos.y_offset*scale
+   uses.append(f'<use href="#{self.prefix}{gid}" transform="translate({xx:.3f} {yy:.3f}) scale({scale:.7f} {-scale:.7f})"/>')
+   cursor+=pos.x_advance
+  return f'<g fill="{color}" data-text="{esc(text)}" data-x="{x}" data-width="{cursor*scale:.3f}" aria-hidden="true">'+''.join(uses)+'</g>'
+ def defs(self):return ''.join(f'<path id="{self.prefix}{gid}" d="{self.paths[gid]}"/>' for gid in sorted(self.used))
+DISPLAY=Type('Display','d');TEXT=Type('Text','t')
 
+def mark(repo,index):
+ d=repo['symbol_path'];motion=effects(index)
+ return f'''<defs>
+ <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#29343c" stop-opacity="0"/><stop offset=".32" stop-color="#7f9baa" stop-opacity=".4"/><stop offset=".58" stop-color="#edf7fc"/><stop offset=".77" stop-color="#a9c1d1" stop-opacity=".55"/><stop offset="1" stop-color="#23343f" stop-opacity="0"/></linearGradient>
+ <radialGradient id="bead" cx="32%" cy="23%" r="74%"><stop stop-color="#f3faff"/><stop offset=".18" stop-color="#c8dfec"/><stop offset=".47" stop-color="#374f60"/><stop offset=".8" stop-color="#090f14"/><stop offset="1" stop-color="#aac2d0" stop-opacity=".7"/></radialGradient>
+ <radialGradient id="fade"><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+ <linearGradient id="groove" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a5b9c5"/><stop offset=".28" stop-color="#4e606c"/><stop offset=".52" stop-color="#18252e"/><stop offset=".82" stop-color="#6d8796"/><stop offset="1" stop-color="#13222d"/></linearGradient>
+ <mask id="fieldfade"><rect width="220" height="220" fill="url(#fade)"/></mask>
+ <clipPath id="cut"><path transform="translate(53 53) scale(1.14)" d="{d}"/></clipPath>
+ <filter id="engrave" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation=".55" result="height"/><feSpecularLighting in="height" surfaceScale="-2.3" specularConstant=".65" specularExponent="20" lighting-color="#dcebf4" result="shine"><fePointLight x="129" y="-90" z="160"/></feSpecularLighting><feComposite in="shine" in2="SourceAlpha" operator="in" result="clipped"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="clipped"/></feMerge></filter>
+ <g id="phenomenon">{motion}</g>
+ </defs>
+ <g class="dynamic" mask="url(#fieldfade)" opacity=".46"><use href="#phenomenon"/></g>
+ <g transform="translate(53 53) scale(1.14)"><path d="{d}" transform="translate(-.25 -.45)" fill="#000" stroke="#000" stroke-width="1"/><path d="{d}" fill="#17232c" stroke="url(#groove)" stroke-width=".48" filter="url(#engrave)"/></g>
+ <g class="dynamic" clip-path="url(#cut)"><use href="#phenomenon"/></g>'''
 
-def esc(value):
-    return html.escape(str(value), quote=True)
-
-
-def image_data(name):
-    return 'data:image/webp;base64,' + base64.b64encode(
-        (ROOT / f'assets/materials/{name}.webp').read_bytes()).decode()
-
-
-def wrap_pixels(text, limit, size):
-    lines, line = [], ''
-    for char in text:
-        trial = line + char
-        if sum(METRICS.get(c, .6) for c in trial) * size > limit and line:
-            pivot = max(line.rfind(' '), line.rfind('-'))
-            if pivot > len(line) * .35:
-                lines.append(line[:pivot + 1].rstrip())
-                line = line[pivot + 1:] + char
-            else:
-                lines.append(line)
-                line = char
-        else:
-            line = trial
-    if line:
-        lines.append(line.strip())
-    return lines
-
-
-def hero(animated=True):
-    motion = '''
-    <filter id="liquid" x="-3%" y="-5%" width="106%" height="110%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".003 .008" numOctaves="2" seed="7" result="field">
-        <animate attributeName="baseFrequency" values=".003 .008;.004 .006;.003 .008" dur="24s" repeatCount="indefinite"/>
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="field" scale="5" xChannelSelector="R" yChannelSelector="G">
-        <animate attributeName="scale" values="5;13;24;5" keyTimes="0;.43;.68;1" dur="24s" repeatCount="indefinite"/>
-      </feDisplacementMap>
-    </filter>
-    <style>
-      @keyframes breathe {0%,100%{opacity:.12}48%{opacity:0}70%{opacity:.04}}
-      @keyframes pulse {0%,47%,61%,100%{opacity:0}53%{opacity:.11}}
-      @keyframes trace {0%,76%,82%,100%{opacity:0}78%{opacity:.7}80%{opacity:0}}
-      @keyframes ripple {0%,54%,85%,100%{opacity:0;transform:scale(.85)}60%{opacity:.27}83%{opacity:0;transform:scale(1.16)}}
-      @keyframes watcher {0%,65%,70%,100%{opacity:.97}66%,68%{opacity:.12}}
-      .shade{animation:breathe 24s ease-in-out infinite}
-      .pulse{animation:pulse 24s ease-in-out infinite}
-      .trace{animation:trace 29s linear infinite}
-      .ripple{animation:ripple 24s ease-out infinite;transform-origin:1030px 345px}
-      .ripple.second{animation-delay:1.2s}
-      .watcher{animation:watcher 31s ease-in-out infinite}
-      .still{display:none}
-      @media(prefers-reduced-motion:reduce){.moving,.shade,.pulse,.trace,.ripple,.watcher{display:none}.still{display:inline}}
-    </style>''' if animated else ''
-    art = image_data('mercury')
-    letters = ''.join(
-        f'<path d="{LETTERING[word]["path"]}" transform="translate(64 {y})" fill="url(#type)"/>'
-        for word, y in [('Zero', 173), ('Azimuth', 251), ('Ξ Θ Ϛ Σ Ψ Ϗ Ϟ', 308)]
-    )
-    layers = '''<use href="#art" class="moving" filter="url(#liquid)"/>
-      <use href="#art" class="still"/>
-      <rect class="shade" width="1440" height="480" fill="#000" opacity=".1"/>
-      <ellipse class="pulse" cx="1000" cy="280" rx="220" ry="155" fill="url(#flash)" opacity="0"/>
-      <ellipse class="watcher" cx="1280" cy="140" rx="60" ry="87" fill="url(#mist)" opacity=".97"/>
-      <path class="ripple" d="M480 410 C610 365 711 435 850 409 S1120 362 1270 399 S1430 432 1520 414" fill="none" stroke="url(#comet)" stroke-width=".7" opacity="0"/>
-      <path class="ripple second" d="M420 443 C592 406 695 470 855 441 S1121 400 1300 437 S1451 466 1560 440" fill="none" stroke="url(#comet)" stroke-width=".6" opacity="0"/>
-      <path class="trace" d="M1273 94 L1393 46" fill="none" stroke="url(#comet)" stroke-width=".65" opacity="0"/>''' if animated else '<use href="#art"/>'
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1280" viewBox="0 0 1440 480" role="img" aria-label="Zero Azimuth — Ξ Θ Ϛ Σ Ψ Ϗ Ϟ">
-      <title>Zero Azimuth</title><desc>Ξ Θ Ϛ Σ Ψ Ϗ Ϟ. Liquid mercury and smoked black glass in a dark volume.</desc>
-      <defs>
-        <image id="art" width="1440" height="480" href="{art}"/>
-        <linearGradient id="type" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0f3f5"/><stop offset="1" stop-color="#b6bec5"/></linearGradient>
-        <radialGradient id="flash"><stop stop-color="#d9edf9"/><stop offset=".18" stop-color="#a1c2d8" stop-opacity=".25"/><stop offset="1" stop-color="#8fb6d2" stop-opacity="0"/></radialGradient>
-        <radialGradient id="mist"><stop stop-color="#000"/><stop offset=".5" stop-color="#000" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-        <linearGradient id="comet"><stop stop-color="#a4cce9" stop-opacity="0"/><stop offset="1" stop-color="#e5f5ff"/></linearGradient>
-        {motion}
-      </defs>
-      <rect width="1440" height="480" fill="#000"/>
-      {layers}
-      <g aria-hidden="true">{letters}</g>
-    </svg>'''
-
-
-def tile(repo, compact=False):
-    w = 400 if compact else 960
-    tx = 29 if compact else 53
-    title_size = 22 if compact else 32
-    desc_size = 16 if compact else 23
-    title_step = 29 if compact else 41
-    desc_step = 25 if compact else 34
-    glyph = 54 if compact else 85
-    title_lines = wrap_pixels(repo['name'], w - tx * 2 - glyph - 22, title_size)
-    desc_lines = wrap_pixels(repo['description'], w - tx * 2 - 10, desc_size)
-    title_y = 58 if compact else 77
-    desc_y = title_y + len(title_lines) * title_step + (13 if compact else 17)
-    h = max(232 if compact else 284, desc_y + (len(desc_lines) - 1) * desc_step + (43 if compact else 62))
-    title = ''.join(f'<tspan x="{tx}" dy="{0 if i == 0 else title_step}">{esc(t)}</tspan>' for i, t in enumerate(title_lines))
-    desc = ''.join(f'<tspan x="{tx}" dy="{0 if i == 0 else desc_step}">{esc(t)}</tspan>' for i, t in enumerate(desc_lines))
-    gx, gy = w - tx - glyph, 32 if compact else 38
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(repo['name'] + ': ' + repo['description'])}">
-      <title>{esc(repo['name'])}</title><desc>{esc(repo['description'])}</desc>
-      <defs>
-        <linearGradient id="etch" x1=".15" y1="0" x2=".9" y2="1"><stop stop-color="#e9f2f8"/><stop offset=".24" stop-color="#8f9ca8"/><stop offset=".45" stop-color="#31404a"/><stop offset=".73" stop-color="#b3c3ce"/><stop offset="1" stop-color="#536674"/></linearGradient>
-        <linearGradient id="scrim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient>
-      </defs>
-      <rect width="{w}" height="{h}" fill="#000"/>
-      <image width="{w}" height="{h}" href="{image_data('black-glass')}" preserveAspectRatio="none"/>
-      <rect x="{w * .025}" y="{h * .065}" width="{w * .95}" height="{h * .86}" fill="url(#scrim)"/>
-      <g transform="translate({gx} {gy}) scale({glyph / 100})" aria-hidden="true">
-        <path d="{repo['symbol_path']}" transform="translate(.7 .9)" fill="#000" stroke="#000" stroke-width=".7"/>
-        <path d="{repo['symbol_path']}" fill="url(#etch)" fill-opacity=".72" stroke="url(#etch)" stroke-width=".24"/>
-      </g>
-      <g font-family="Arial,Helvetica,sans-serif">
-        <text x="{tx}" y="{title_y}" fill="#e8edf0" font-size="{title_size}" letter-spacing="-.35">{title}</text>
-        <text x="{tx}" y="{desc_y}" fill="#b5c0c9" font-size="{desc_size}">{desc}</text>
-      </g>
-    </svg>'''
-
+def tile(repo,index,mobile=False):
+ DISPLAY.used.clear();TEXT.used.clear()
+ w=400 if mobile else 960;m=28 if mobile else 62
+ ts=21 if mobile else 28;ds=16 if mobile else 18.5
+ names=DISPLAY.wrap(repo['name'],w-m*2-(88 if mobile else 220),ts)
+ desc=TEXT.wrap(repo['description'],w-m*2-(0 if mobile else 220),ds)
+ step=27 if mobile else 37;body_step=24 if mobile else 29
+ top=52 if mobile else 67;body_y=max(113 if mobile else 116,top+len(names)*step+16)
+ h=max(230 if mobile else 258,body_y+(len(desc)-1)*body_step+(48 if mobile else 56))
+ typography=''.join(DISPLAY.draw(t,m,top+i*step,ts,'#dde5ea') for i,t in enumerate(names))
+ typography+=''.join(TEXT.draw(t,m,body_y+i*body_step,ds,'#98a7b1') for i,t in enumerate(desc))
+ sx=268 if mobile else 732;sy=16 if mobile else max(21,(h-214)/2);ss=.5 if mobile else .94
+ code=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w*4}" height="{h*4}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(repo['name']+': '+repo['description'])}" data-effect="{PROFILES[index][1]}">
+ <title>{esc(repo['name'])}</title><desc>{esc(repo['description'])}</desc>
+ <defs>{DISPLAY.defs()}{TEXT.defs()}
+ <radialGradient id="glass" cx="61%" cy="-18%" r="90%"><stop stop-color="#121b22" stop-opacity=".4"/><stop offset=".6" stop-color="#060b10" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ <linearGradient id="edge"><stop stop-color="#324754" stop-opacity="0"/><stop offset=".37" stop-color="#90a9b9" stop-opacity=".04"/><stop offset=".61" stop-color="#deebf4" stop-opacity=".28"/><stop offset=".75" stop-color="#718b9e" stop-opacity=".06"/><stop offset="1" stop-color="#40596b" stop-opacity="0"/></linearGradient>
+ <style>@media(prefers-reduced-motion:reduce){{.dynamic{{display:none}}}}</style></defs>
+ <rect width="{w}" height="{h}" fill="#000"/>
+ <path d="M{m*.5} 13 H{w-m*.5} V{h-12} H{m*.5}Z" fill="url(#glass)"/>
+ <path d="M{m*.5} 12.5 H{w-m*.5}" fill="none" stroke="url(#edge)" stroke-width=".65"/>
+ <path d="M{w-m*.5} 15 V{h-25}" fill="none" stroke="#b8d2e3" stroke-opacity=".025" stroke-width=".5"/>
+ <svg x="{sx}" y="{sy:.2f}" width="{220*ss}" height="{220*ss}" viewBox="0 0 220 220" overflow="visible">{mark(repo,index)}</svg>
+ {typography}
+ </svg>'''
+ return code
 
 def versioned(path):
-    digest = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:10]
-    return './' + path + '?v=' + digest
-
+ p=ROOT/path
+ return './'+path+'?v='+hashlib.sha256(p.read_bytes()).hexdigest()[:10]
 
 def build():
-    (ROOT / 'assets/tiles/mobile').mkdir(parents=True, exist_ok=True)
-    for repo in REPOS:
-        for prefix, compact in [('', False), ('mobile/', True)]:
-            (ROOT / f'assets/tiles/{prefix}{repo["name"]}.svg').write_text(tile(repo, compact))
-    for name, animated in [('mercury-profile.svg', True), ('mercury-profile-still.svg', False)]:
-        (ROOT / 'assets' / name).write_text('\n'.join(line.rstrip() for line in hero(animated).splitlines()) + '\n')
-    rows = []
-    for r in REPOS:
-        desktop = versioned(f'assets/tiles/{r["name"]}.svg')
-        mobile = versioned(f'assets/tiles/mobile/{r["name"]}.svg')
-        rows.append(f'<a href="{r["url"]}"><picture><source media="(max-width: 600px)" srcset="{mobile}"/><img src="{desktop}" alt="{esc(r["name"] + ": " + r["description"])}" width="100%" /></picture></a>')
-    readme = '<div align="center">\n<picture><source media="(prefers-reduced-motion: reduce)" srcset="' + versioned('assets/mercury-profile-still.svg') + '"/><img src="' + versioned('assets/mercury-profile.svg') + '" width="100%" alt="Zero Azimuth — Ξ Θ Ϛ Σ Ψ Ϗ Ϟ"/></picture>\n\n'
-    readme += '<a href="#repositories">Repositories</a> &nbsp; · &nbsp; <a href="#statement">Statement</a>\n</div>\n\n## Repositories\n\n'
-    readme += '\n\n'.join(rows)
-    readme += '\n\n## Statement\n\n<details>\n<summary>Read</summary>\n\n' + (ROOT / 'data/original_statement.md').read_text().strip() + '\n\n</details>\n\n'
-    links = [('ORCID', 'https://orcid.org/0009-0001-2102-3821'), ('DOI', 'https://doi.org/10.5281/zenodo.22057113'), ('zeroisthe.one', 'https://zeroisthe.one'), ('YouTube', 'https://www.youtube.com/@ZeroAzimuthVivifactor'), ('LinkedIn', 'https://www.linkedin.com/in/zeroazimuthvivifactor')]
-    readme += '<p align="center">' + ' &nbsp; · &nbsp; '.join(f'<a href="{u}">{n}</a>' for n, u in links) + '</p>\n'
-    (ROOT / 'README.md').write_text(readme)
-    print(f'Built {len(REPOS)} repository tiles in two responsive sizes and the native GitHub profile.')
-
-
-if __name__ == '__main__':
-    build()
+ (ROOT/'assets/tiles/mobile').mkdir(parents=True,exist_ok=True)
+ for i,repo in enumerate(REPOS):
+  for sub,mobile in [('',False),('mobile/',True)]:
+   (ROOT/f'assets/tiles/{sub}{repo["name"]}.svg').write_text(tile(repo,i,mobile)+'\n')
+ profile=[]
+ header=versioned('assets/field-header.webp') if (ROOT/'assets/field-header.webp').exists() else versioned('assets/field-poster.png')
+ still=versioned('assets/field-poster.png')
+ profile.append(f'<a href="./assets/field-poster.png"><picture><source media="(prefers-reduced-motion: reduce)" srcset="{still}"/><img src="{header}" width="100%" align="top" alt="Zero Azimuth — Ξ Θ Ϛ Σ Ψ Ϗ Ϟ"/></picture></a>')
+ for repo in REPOS:
+  name=repo['name'];desktop=versioned(f'assets/tiles/{name}.svg');mobile=versioned(f'assets/tiles/mobile/{name}.svg')
+  profile.append(f'<a href="{repo["url"]}"><picture><source media="(max-width: 600px)" srcset="{mobile}"/><img src="{desktop}" width="100%" align="top" loading="lazy" decoding="async" alt="{esc(name+": "+repo["description"])}"/></picture></a>')
+ readme='<div align="center">\n'+''.join(profile)+'\n</div>\n\n<details>\n<summary>Statement</summary>\n\n'+(ROOT/'data/original_statement.md').read_text().strip()+'\n\n</details>\n\n'
+ links=[('ORCID','https://orcid.org/0009-0001-2102-3821'),('DOI','https://doi.org/10.5281/zenodo.22057113'),('zeroisthe.one','https://zeroisthe.one'),('YouTube','https://www.youtube.com/@ZeroAzimuthVivifactor'),('LinkedIn','https://www.linkedin.com/in/zeroazimuthvivifactor')]
+ readme+='<p align="center">'+' &nbsp; · &nbsp; '.join(f'<a href="{u}">{n}</a>' for n,u in links)+'</p>\n'
+ (ROOT/'README.md').write_text(readme)
+ (ROOT/'data/motion_profiles.json').write_text(json.dumps([{'repository':r['name'],'symbol':r['symbol'],'material':PROFILES[i][0],'motion':PROFILES[i][1]} for i,r in enumerate(REPOS)],indent=2)+'\n')
+ print('Built 32 unique motion profiles, 64 vector tiles, continuous native README.')
+if __name__=='__main__':build()

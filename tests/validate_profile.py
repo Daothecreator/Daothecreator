@@ -1,46 +1,68 @@
-"""Check content preservation, repository coverage, links and portable SVG assets."""
+"""Validate public content, links, vector assets, and the encoded motion deliverable."""
 from pathlib import Path
 from html.parser import HTMLParser
-import json,re,sys,xml.etree.ElementTree as ET
-
+import json,re,struct,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
-records=json.loads((ROOT/'data/repos_snapshot.json').read_text())['repositories']
-assert len({r['name'] for r in records})==len(records)==32
-assert len({r['symbol'] for r in records})==len(records)
-assert len({r['symbol_path'] for r in records})==len(records)
+repos=json.loads((ROOT/'data/repos_snapshot.json').read_text())['repositories']
+assert len(repos)==len({r['name'] for r in repos})==32
+assert len({r['symbol'] for r in repos})==32
 readme=(ROOT/'README.md').read_text()
-statement=(ROOT/'data/original_statement.md').read_text().strip()
-assert statement in readme, 'The original statement must remain complete.'
+assert (ROOT/'data/original_statement.md').read_text().strip() in readme
+assert not re.search(r'[\u0400-\u04ff]',readme)
 assert not re.search(r'<(?:script|iframe|style)\b',readme,re.I)
-assert not re.search(r'[\u0400-\u04ff]',readme), 'Visible copy must be English.'
-for r in records:
+class Images(HTMLParser):
+ def __init__(self):super().__init__();self.images=[];self.sources=[];self.links=[]
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if tag=='img':self.images.append(a)
+  if tag=='source':self.sources.append(a)
+  if tag=='a':self.links.append(a.get('href',''))
+parser=Images();parser.feed(readme)
+assert len(parser.images)==33
+assert all(x.get('align')=='top' and x.get('width')=='100%' for x in parser.images)
+assert 'mercury-profile' not in readme
+for source in [x['src'] for x in parser.images]+[x['srcset'] for x in parser.sources]:
+ assert (ROOT/source.split('?')[0]).is_file(),source
+ns={'s':'http://www.w3.org/2000/svg'};kinds=[]
+for i,r in enumerate(repos):
+ assert r['url']==f'https://github.com/Daothecreator/{r["name"]}' and r['url'] in parser.links
  assert r['description'] and r['description_source'].startswith('https://github.com/Daothecreator/')
- assert r['url']==f'https://github.com/Daothecreator/{r["name"]}'
- assert r['url'] in readme
- for suffix in ['', 'mobile/']:
-  file=ROOT/f'assets/tiles/{suffix}{r["name"]}.svg'
-  svg=ET.fromstring(file.read_text())
-  ns={'s':'http://www.w3.org/2000/svg'}
+ for sub in ['', 'mobile/']:
+  file=ROOT/f'assets/tiles/{sub}{r["name"]}.svg';text=file.read_text();svg=ET.fromstring(text)
   assert svg.find('s:title',ns).text==r['name']
   assert svg.find('s:desc',ns).text==r['description']
-  assert not svg.findall('.//s:script',ns)
-  assert not svg.findall('.//s:foreignObject',ns)
-  assert r['symbol_path'] in file.read_text()
-  assert not re.search(r'(?:href|src)="https?://',file.read_text())
-  metrics=json.loads((ROOT/'data/text_metrics.json').read_text())
-  w=float(svg.attrib['viewBox'].split()[2])
-  for text in svg.findall('s:g/s:text',ns):
-   size=float(text.attrib['font-size'])
-   for span in text:
-    end=float(span.attrib['x'])+sum(metrics.get(c,.6) for c in (span.text or ''))*size
-    assert end<w-18, f'Overflow in {file.name}: {span.text}'
-for src in re.findall(r'(?:src|srcset)="(\./[^\"]+)"',readme):
- assert (ROOT/src.split('?')[0]).is_file(),src
-for path in ['assets/mercury-profile.svg', 'assets/mercury-profile-still.svg']:
- svg=ET.fromstring((ROOT/path).read_text())
- assert svg.attrib['viewBox']=='0 0 1440 480'
- assert not svg.findall('.//{http://www.w3.org/2000/svg}script')
- assert 'data:image/webp;base64,' in (ROOT/path).read_text()
- assert not re.search(r'(?:href|src)="https?://',(ROOT/path).read_text())
- assert all(word in (ROOT/'data/header_lettering.json').read_text() for word in ['Zero', 'Azimuth'])
-print('PASS: 32 repositories, 32 unique sourced symbols, 64 SVG tiles, all local assets, English copy and complete statement.')
+  assert r['symbol_path'] in text
+  assert svg.findall('.//s:animate',ns),f'No native motion: {file}'
+  assert not svg.findall('.//s:image',ns),'Repository fields must remain native vectors.'
+  assert not svg.findall('.//s:script',ns) and not svg.findall('.//s:foreignObject',ns)
+  assert not re.search(r'(?:href|src)="(?:https?://|data:)',text)
+  assert 'prefers-reduced-motion' in text
+  ids={e.attrib['id'] for e in svg.iter() if 'id' in e.attrib}
+  for e in svg.iter():
+   href=e.attrib.get('href','')
+   if href.startswith('#'):assert href[1:] in ids,href
+   assert href not in ['#d0','#t0'],'Missing font glyph'
+  w=float(svg.attrib['viewBox'].split()[2]);outlined=[e for e in svg.iter() if 'data-text' in e.attrib]
+  assert outlined,'Exact vector lettering is missing.'
+  for e in outlined:assert float(e.attrib['data-x'])+float(e.attrib['data-width'])<w-20,e.attrib['data-text']
+  actual=''.join(e.attrib['data-text'] for e in outlined)
+  expected=r['name']+r['description']
+  assert re.sub(r'\s','',actual)==re.sub(r'\s','',expected),f'Altered or truncated text: {r["name"]}'
+  if not sub:kinds.append(svg.attrib['data-effect'])
+assert len(set(kinds))==32
+motion=json.loads((ROOT/'data/motion_profiles.json').read_text())
+assert [m['motion'] for m in motion]==kinds
+poster=(ROOT/'assets/field-poster.png').read_bytes()
+assert poster[:8]==b'\x89PNG\r\n\x1a\n'
+w,h=struct.unpack('>II',poster[16:24]);assert (w,h)==(3840,1600),(w,h)
+webp=(ROOT/'assets/field-header.webp').read_bytes()
+assert webp[:4]==b'RIFF' and webp[8:12]==b'WEBP'
+offset=12;frames=0;duration=0
+while offset+8<=len(webp):
+ name=webp[offset:offset+4];size=int.from_bytes(webp[offset+4:offset+8],'little');payload=webp[offset+8:offset+8+size]
+ if name==b'ANMF':frames+=1;duration+=int.from_bytes(payload[12:15],'little')
+ offset+=8+size+(size%2)
+assert frames>=240,frames
+assert 11900<=duration<=12100,duration
+assert len(webp)<20*1024*1024,'Animation exceeds the delivery budget.'
+print(f'PASS: 32 linked repositories, 32 distinct animated marks, 64 vector layouts, full English content, 4K poster, {frames} animation frames.')
