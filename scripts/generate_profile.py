@@ -21,7 +21,7 @@ class Type:
   buf=hb.Buffer();buf.add_str(text);buf.guess_segment_properties();hb.shape(self.font,buf,{'kern':True,'liga':True});return list(zip(buf.glyph_infos,buf.glyph_positions))
  def width(self,text,size):return sum(p.x_advance for i,p in self.shape(text))*size/self.upem
  def wrap(self,text,width,size):
-  parts=re.findall(r'[^\s-]+-?|\s+',text);lines=[];line=''
+  parts=re.findall(r'[^\s-]+-?|-+|\s+',text);lines=[];line=''
   for part in parts:
    attempt=line+part
    if self.width(attempt,size)<=width:line=attempt;continue
@@ -58,7 +58,7 @@ def mark(repo,index):
  <filter id="engrave" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation=".55" result="height"/><feSpecularLighting in="height" surfaceScale="-2.3" specularConstant=".65" specularExponent="20" lighting-color="#dcebf4" result="shine"><fePointLight x="129" y="-90" z="160"/></feSpecularLighting><feComposite in="shine" in2="SourceAlpha" operator="in" result="clipped"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="clipped"/></feMerge></filter>
  <g id="phenomenon">{motion}</g>
  </defs>
- <g class="dynamic" mask="url(#fieldfade)" opacity=".46"><use href="#phenomenon"/></g>
+ <g class="dynamic" mask="url(#fieldfade)" opacity=".82"><use href="#phenomenon"/></g>
  <g transform="translate(53 53) scale(1.14)"><path d="{d}" transform="translate(-.25 -.45)" fill="#000" stroke="#000" stroke-width="1"/><path d="{d}" fill="#17232c" stroke="url(#groove)" stroke-width=".48" filter="url(#engrave)"/></g>
  <g class="dynamic" clip-path="url(#cut)"><use href="#phenomenon"/></g>'''
 

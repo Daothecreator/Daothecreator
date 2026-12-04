@@ -57,12 +57,16 @@ assert poster[:8]==b'\x89PNG\r\n\x1a\n'
 w,h=struct.unpack('>II',poster[16:24]);assert (w,h)==(3840,1600),(w,h)
 webp=(ROOT/'assets/field-header.webp').read_bytes()
 assert webp[:4]==b'RIFF' and webp[8:12]==b'WEBP'
-offset=12;frames=0;duration=0
+offset=12;frames=0;duration=0;dimensions=None;loop=None
 while offset+8<=len(webp):
  name=webp[offset:offset+4];size=int.from_bytes(webp[offset+4:offset+8],'little');payload=webp[offset+8:offset+8+size]
+ if name==b'VP8X':dimensions=(1+int.from_bytes(payload[4:7],'little'),1+int.from_bytes(payload[7:10],'little'))
+ if name==b'ANIM':loop=int.from_bytes(payload[4:6],'little')
  if name==b'ANMF':frames+=1;duration+=int.from_bytes(payload[12:15],'little')
  offset+=8+size+(size%2)
 assert frames>=240,frames
 assert 11900<=duration<=12100,duration
+assert dimensions==(1920,800),dimensions
+assert loop==0,'Animation must loop continuously.'
 assert len(webp)<20*1024*1024,'Animation exceeds the delivery budget.'
 print(f'PASS: 32 linked repositories, 32 distinct animated marks, 64 vector layouts, full English content, 4K poster, {frames} animation frames.')

@@ -77,6 +77,12 @@ ring_faces=[]
 for j in range(240):
  for i in range(17):ring_faces.append((j*18+i,j*18+i+1,((j+1)%240)*18+i+1,((j+1)%240)*18+i))
 wave_material=mat('Black reflective wavefront',1,.07,0,(.2,.24,.28,1))
+wave_nodes=wave_material.node_tree.nodes;wave_links=wave_material.node_tree.links
+wave_fade=wave_nodes.new('ShaderNodeMixShader');wave_fade.inputs[0].default_value=1
+wave_clear=wave_nodes.new('ShaderNodeBsdfTransparent')
+wave_links.new(wave_clear.outputs[0],wave_fade.inputs[1])
+wave_links.new(wave_nodes['Principled BSDF'].outputs[0],wave_fade.inputs[2])
+wave_links.new(wave_fade.outputs[0],wave_nodes['Material Output'].inputs['Surface'])
 wave_objects=[]
 for k in range(3):
  me=bpy.data.meshes.new('Wave ribbon');me.from_pydata([(0,0,-1.12)]*len(angle),[],ring_faces);me.update();ob=bpy.data.objects.new('Kinetic wavefront '+str(k),me);sc.collection.objects.link(ob);ob.data.materials.append(wave_material);ob.hide_render=True
@@ -94,6 +100,7 @@ def smooth(a,b,x):
  v=max(0,min(1,(x-a)/(b-a)));return v*v*(3-2*v)
 def state(t):
  phase=math.tau*t/12
+ wave_fade.inputs[0].default_value=1-smooth(10.5,12,t)
  if t<3.7:scale=1+.035*math.sin(t/3.7*math.pi)
  elif t<4.8:scale=1-.997*smooth(3.7,4.8,t)
  elif t<8:scale=.003
